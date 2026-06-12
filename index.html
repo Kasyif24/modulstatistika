@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Ajar - Statistika Bikini Bottom</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#fefcf3;--bg2:#fff9e6;--card:#ffffff;
+  --border:#e8d5a0;--border2:#d4b96a;
+  --text:#2c1810;--text2:#5a3e28;--muted:#8b7355;
+  --yellow:#f9a825;--yellow-dark:#e68a00;--yellow-light:#fff8e1;
+  --ocean:#0097a7;--ocean-dark:#006978;--ocean-light:#e0f7fa;
+  --sand:#d4a017;--sand-light:#fdf3d0;
+  --green:#2e7d32;--green-light:#e8f5e9;
+  --red:#c62828;--red-light:#ffebee;
+  --wood:#5d4037;--wood-light:#8d6e63;
+  --shadow:0 2px 12px rgba(92,64,55,0.08);
+  --shadow-lg:0 6px 24px rgba(92,64,55,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+h1,h2,h3,h4,h5{font-family:'Bangers',cursive;letter-spacing:1.5px;color:var(--wood);}
+
+/* Cover */
+.cover{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(170deg,#0d47a1 0%,#01579b 30%,#006064 60%,#004d40 100%);
+  position:relative;overflow:hidden;padding:40px 20px;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 80%,rgba(255,214,0,0.15) 0%,transparent 50%),
+             radial-gradient(ellipse at 80% 20%,rgba(255,255,255,0.05) 0%,transparent 40%);
+}
+.cover-wave{position:absolute;bottom:0;left:0;width:100%;line-height:0;}
+.cover-wave svg{display:block;width:100%;height:80px;}
+.cover-content{position:relative;z-index:1;text-align:center;max-width:700px;}
+.cover-badge{display:inline-block;background:rgba(255,214,0,0.2);border:2px solid rgba(255,214,0,0.4);border-radius:30px;padding:6px 20px;color:#ffd600;font-size:0.85rem;font-weight:700;margin-bottom:20px;letter-spacing:1px;}
+.cover-title{font-family:'Bangers';font-size:3rem;color:#ffd600;letter-spacing:4px;line-height:1.1;margin-bottom:8px;text-shadow:3px 3px 0 rgba(0,0,0,0.3);}
+.cover-sub{font-family:'Bangers';font-size:1.6rem;color:#e0f7fa;letter-spacing:2px;margin-bottom:24px;}
+.cover-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:500px;margin:0 auto;}
+.cover-info-item{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:14px;text-align:center;}
+.cover-info-item .label{font-size:0.7rem;color:rgba(255,255,255,0.6);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.cover-info-item .value{font-family:'Bangers';font-size:1.1rem;color:#ffd600;letter-spacing:1.5px;}
+.bubble-deco{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.08),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);pointer-events:none;animation:floatB 10s ease-in-out infinite;}
+@keyframes floatB{0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+/* Main content */
+.module{max-width:900px;margin:0 auto;padding:30px 24px 80px;}
+
+/* Section cards */
+.m-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.m-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--yellow),var(--ocean),var(--green));}
+.m-section.no-bar::before{display:none;}
+
+/* Section headers */
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px dashed var(--border);}
+.sec-header .icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.sec-header .icon.yellow{background:var(--yellow-light);color:var(--yellow-dark);}
+.sec-header .icon.ocean{background:var(--ocean-light);color:var(--ocean-dark);}
+.sec-header .icon.green{background:var(--green-light);color:var(--green);}
+.sec-header .icon.red{background:var(--red-light);color:var(--red);}
+.sec-header .icon.wood{background:#efebe9;color:var(--wood);}
+.sec-header h3{font-size:1.25rem;color:var(--wood);margin:0;}
+.sec-header .sub{font-size:0.78rem;color:var(--muted);font-weight:600;font-family:'Nunito';letter-spacing:0;margin-top:2px;}
+
+/* Info tables */
+.info-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:0.88rem;margin-bottom:16px;}
+.info-table th{background:var(--yellow-light);color:var(--wood);font-family:'Bangers';letter-spacing:1px;font-size:0.85rem;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.info-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);}
+.info-table tr:last-child td{border-bottom:none;}
+.info-table tr:last-child td:first-child{border-radius:0 0 0 10px;}
+.info-table tr:last-child td:last-child{border-radius:0 0 10px 0;}
+
+/* Bullet lists */
+.bullet-list{display:grid;gap:8px;margin-bottom:14px;}
+.bullet-list li{display:flex;align-items:flex-start;gap:10px;font-size:0.9rem;color:var(--text2);line-height:1.6;}
+.bullet-list li .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.bullet-list li .dot.yellow{background:var(--yellow);}
+.bullet-list li .dot.ocean{background:var(--ocean);}
+.bullet-list li .dot.green{background:var(--green);}
+.bullet-list li .dot.red{background:var(--red);}
+.bullet-list li .dot.wood{background:var(--wood);}
+
+/* Numbered steps */
+.step-list{counter-reset:step;margin-bottom:14px;}
+.step-item{display:flex;gap:14px;margin-bottom:14px;position:relative;}
+.step-item::before{counter-increment:step;content:counter(step);width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--wood);font-family:'Bangers';font-size:0.95rem;letter-spacing:1px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(249,168,37,0.3);}
+.step-item .step-body{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.step-item .step-body h5{font-size:0.95rem;color:var(--wood);margin-bottom:4px;}
+.step-item .step-body p{font-size:0.86rem;color:var(--text2);margin:0;}
+.step-time{display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--muted);font-weight:700;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin-top:6px;}
+
+/* Phase boxes */
+.phase-box{border-radius:12px;padding:18px;margin-bottom:14px;border:1px solid;}
+.phase-box.pendahuluan{background:var(--ocean-light);border-color:#b2ebf2;}
+.phase-box.inti{background:var(--yellow-light);border-color:#ffe082;}
+.phase-box.penutup{background:var(--green-light);border-color:#a5d6a7;}
+.phase-box h4{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.phase-box.pendahuluan h4{color:var(--ocean-dark);}
+.phase-box.inti h4{color:var(--yellow-dark);}
+.phase-box.penutup h4{color:var(--green);}
+
+/* Activity card */
+.activity{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.activity .act-label{font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:inline-block;padding:2px 10px;border-radius:20px;}
+.activity .act-label.guru{background:var(--ocean-light);color:var(--ocean-dark);}
+.activity .act-label.siswa{background:var(--yellow-light);color:var(--yellow-dark);}
+.activity .act-label.asesmen{background:var(--green-light);color:var(--green);}
+.activity p{font-size:0.87rem;color:var(--text2);margin:0 0 6px 0;line-height:1.6;}
+.activity ul{font-size:0.85rem;color:var(--text2);padding-left:18px;margin:4px 0;}
+
+/* Rubric */
+.rubric-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.rubric-table th{background:#efebe9;color:var(--wood);font-family:'Bangers';letter-spacing:1px;font-size:0.8rem;padding:10px;border:1px solid var(--border);text-align:center;}
+.rubric-table td{padding:10px;border:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.5;}
+.rubric-table td:first-child{font-weight:700;color:var(--wood);text-align:center;width:120px;background:var(--bg2);}
+
+/* LKS box */
+.lks-box{background:var(--sand-light);border:2px dashed var(--sand);border-radius:14px;padding:20px;margin-bottom:14px;}
+.lks-box h5{color:var(--sand);margin-bottom:10px;font-size:1.05rem;}
+.lks-field{width:100%;border:none;border-bottom:2px dotted var(--sand);background:transparent;padding:6px 0;font-family:'Nunito';font-size:0.9rem;color:var(--text);outline:none;margin-bottom:8px;}
+.lks-field:focus{border-bottom-color:var(--yellow-dark);}
+.lks-field::placeholder{color:#c9a94e;}
+textarea.lks-field{border:2px dotted var(--sand);border-radius:10px;padding:10px;resize:vertical;min-height:80px;margin-bottom:8px;}
+
+/* Website link */
+.web-link{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--ocean),var(--ocean-dark));color:#fff;padding:10px 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:0.88rem;box-shadow:0 3px 10px rgba(0,151,167,0.3);transition:all 0.2s;margin:8px 4px 8px 0;}
+.web-link:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,151,167,0.4);}
+
+/* Print styles */
+@media print{
+  .cover{min-height:auto;padding:30px 20px;}
+  .cover-wave{display:none;}
+  .module{padding:0;}
+  .m-section{box-shadow:none;break-inside:avoid;page-break-inside:avoid;}
+  .web-link{display:none;}
+  body{background:#fff;}
+  .bubble-deco{display:none;}
+}
+
+/* Responsive */
+@media(max-width:640px){
+  .cover-title{font-size:2rem;}
+  .cover-sub{font-size:1.2rem;}
+  .module{padding:16px 14px 40px;}
+  .m-section{padding:18px 14px;}
+  .step-item{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div class="bubble-deco" style="width:80px;height:80px;top:10%;left:5%;animation-delay:0s;"></div>
+  <div class="bubble-deco" style="width:50px;height:50px;top:20%;right:10%;animation-delay:2s;"></div>
+  <div class="bubble-deco" style="width:120px;height:120px;bottom:20%;left:70%;animation-delay:1s;"></div>
+  <div class="bubble-deco" style="width:40px;height:40px;top:60%;left:15%;animation-delay:3s;"></div>
+  <div class="bubble-deco" style="width:70px;height:70px;top:5%;left:50%;animation-delay:1.5s;"></div>
+
+  <div class="cover-content">
+    <div class="cover-badge"><i class="fa-solid fa-anchor"></i> MODUL AJAR INTERAKTIF</div>
+    <div class="cover-title">STATISTIKA<br>BIKINI BOTTOM</div>
+    <div class="cover-sub">Ukuran Pemusatan Data & Penyajian Data</div>
+    <div class="cover-info">
+      <div class="cover-info-item"><div class="label">Satuan Pendidikan</div><div class="value">SMP / MTs</div></div>
+      <div class="cover-info-item"><div class="label">Kelas</div><div class="value">VIII (Delapan)</div></div>
+      <div class="cover-info-item"><div class="label">Alokasi Waktu</div><div class="value">2 x 2 JP</div></div>
+      <div class="cover-info-item"><div class="label">Model Pembelajaran</div><div class="value">Discovery Learning</div></div>
+    </div>
+  </div>
+
+  <div class="cover-wave">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <path d="M0,40 C150,80 350,0 600,40 C850,80 1050,0 1200,40 L1200,80 L0,80 Z" fill="#fefcf3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ==================== MODUL CONTENT ==================== -->
+<div class="module">
+
+  <!-- INFORMASI UMUM -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon yellow"><i class="fa-solid fa-scroll"></i></div><div><h3>INFORMASI UMUM</h3><div class="sub">Identitas Modul Ajar</div></div></div>
+    <table class="info-table">
+      <tr><th style="width:200px;">Kurikulum</th><td>Kurikulum Merdeka — Fase D</td></tr>
+      <tr><th>Mata Pelajaran</th><td>Matematika</td></tr>
+      <tr><th>Kelas / Semester</th><td>VIII / Ganjil</td></tr>
+      <tr><th>Elemen</th><td>Bilangan, Aljabar, Pengukuran, Geometri, Analisis Data, Peluang</td></tr>
+      <tr><th>Capaian Pembelajaran (CP)</th><td>Peserta didik mampu menyajikan dan menganalisis data menggunakan ukuran pemusatan data (mean, median, modus) serta menyajikannya dalam tabel dan diagram.</td></tr>
+      <tr><th>Alokasi Waktu</th><td>2 pertemuan x 2 Jam Pelajaran (2 x 2 x 40 menit = 160 menit)</td></tr>
+      <tr><th>Model Pembelajaran</th><td><strong>Discovery Learning</strong> (Jerome Bruner) — dipadukan elemen <em>Problem-Based Learning</em> pada tantangan kreatif dan <em>Project-Based Learning</em> pada proyek mini</td></tr>
+      <tr><th>Media / Sumber</th><td>Website interaktif <strong>"Statistika Bikini Bottom"</strong> (berbasis HTML/CSS/JS + Chart.js), papan tulis, LCD proyektor</td></tr>
+      <tr><th>Tujuan Pengembangan</th><td>Melatih kemampuan berpikir tingkat tinggi (HOTS) melalui eksplorasi mandiri, soal open-ended, dan proyek kolaboratif dengan pendekatan gamifikasi bertema petualangan laut</td></tr>
+    </table>
+  </div>
+
+  <!-- KOMPETENSI -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon ocean"><i class="fa-solid fa-bullseye"></i></div><div><h3>KOMPETENSI YANG DIHARAPKAN</h3><div class="sub">Tujuan Pembelajaran & Indikator</div></div></div>
+
+    <h4 style="font-size:1rem;color:var(--ocean-dark);margin-bottom:10px;"><i class="fa-solid fa-flag" style="margin-right:6px;"></i>TUJUAN PEMBELAJARAN</h4>
+    <p style="font-size:0.9rem;color:var(--text2);margin-bottom:14px;">Melalui modul ini, peserta didik diharapkan mampu:</p>
+    <ul class="bullet-list">
+      <li><span class="dot yellow"></span><span>Menjelaskan pengertian statistika, data, dan informasi dengan contoh dalam kehidupan sehari-hari</span></li>
+      <li><span class="dot ocean"></span><span>Menghitung mean (rata-rata) dari suatu kumpulan data secara benar</span></li>
+      <li><span class="dot green"></span><span>Menentukan median dari data yang telah diurutkan (ganjil dan genap)</span></li>
+      <li><span class="dot wood"></span><span>Menentukan modus dari suatu kumpulan data</span></li>
+      <li><span class="dot yellow"></span><span>Menyajikan data dalam bentuk tabel frekuensi, diagram batang, dan diagram lingkaran</span></li>
+      <li><span class="dot red"></span><span>Menganalisis dampak outlier terhadap mean dan median</span></li>
+      <li><span class="dot ocean"></span><span>Menerapkan konsep statistika dalam proyek penelitian sederhana secara kolaboratif</span></li>
+    </ul>
+
+    <h4 style="font-size:1rem;color:var(--ocean-dark);margin:18px 0 10px;"><i class="fa-solid fa-list-check" style="margin-right:6px;"></i>INDIKATOR PENCAPAIAN</h4>
+    <table class="info-table">
+      <tr><th>No</th><th>Indikator</th><th>Pertemuan</th></tr>
+      <tr><td style="text-align:center;">1</td><td>Membedakan data dan informasi melalui contoh konkret</td><td style="text-align:center;">1</td></tr>
+      <tr><td style="text-align:center;">2</td><td>Menghitung mean dari 5 data atau lebih dengan langkah yang sistematis</td><td style="text-align:center;">1</td></tr>
+      <tr><td style="text-align:center;">3</td><td>Menentukan median data ganjil (5 data) dan genap (6 data)</td><td style="text-align:center;">1</td></tr>
+      <tr><td style="text-align:center;">4</td><td>Menggunakan fitur Eksplorasi Data pada website untuk menguji berbagai data dan mengamati perubahan grafik</td><td style="text-align:center;">1</td></tr>
+      <tr><td style="text-align:center;">5</td><td>Menentukan modus dari data tunggal dan multimodal</td><td style="text-align:center;">2</td></tr>
+      <tr><td style="text-align:center;">6</td><td>Menyelesaikan soal open-ended (tantangan kreatif) dengan lebih dari satu solusi yang benar</td><td style="text-align:center;">2</td></tr>
+      <tr><td style="text-align:center;">7</td><td>Membuat tabel frekuensi dan diagram (batang/lingkaran) dari data survei menggunakan website</td><td style="text-align:center;">2</td></tr>
+      <tr><td style="text-align:center;">8</td><td>Menyusun kesimpulan laporan proyek mini berdasarkan data yang diolah</td><td style="text-align:center;">2</td></tr>
+    </table>
+  </div>
+
+  <!-- LANDASAN TEORI MODEL -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon wood"><i class="fa-solid fa-book-open"></i></div><div><h3>LANDASAN TEORI MODEL PEMBELAJARAN</h3><div class="sub">Discovery Learning (Jerome Bruner)</div></div></div>
+    <div style="background:var(--bg2);border-radius:12px;padding:18px;margin-bottom:14px;">
+      <p style="font-size:0.9rem;color:var(--text2);margin-bottom:12px;"><strong>Discovery Learning</strong> adalah model pembelajaran di mana peserta didik menemukan sendiri konsep melalui proses eksplorasi, investigasi, dan percobaan — bukan menerima informasi secara pasif dari guru.</p>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:12px;">Model ini dipilih karena:</p>
+      <ul class="bullet-list">
+        <li><span class="dot yellow"></span><span>Website interaktif sudah menyediakan fitur eksplorasi data (Eksplorasi Data, Tantangan Kreatif) yang memungkinkan siswa menemukan sendiri hubungan antara data dan ukuran pemusatannya</span></li>
+        <li><span class="dot ocean"></span><span>Melatih <strong>berpikir kreatif</strong> (fluency, flexibility, originality, elaboration) melalui soal open-ended dan proyek mini</span></li>
+        <li><span class="dot green"></span><span>Sesuai dengan karakteristik materi statistika yang bersifat eksploratif dan kontekstual</span></li>
+      </ul>
+    </div>
+
+    <h4 style="font-size:1rem;color:var(--wood);margin-bottom:12px;">Sintak Model Discovery Learning (Bruner)</h4>
+    <div class="step-list">
+      <div class="step-item"><div class="step-body"><h5>1. Stimulation (Pemberian Rangsangan)</h5><p>Guru menyajikan fenomena atau masalah yang memicu rasa ingin tahu. <em>Dalam modul ini: video pengantar, pertanyaan pemantik di beranda website.</em></p></div></div>
+      <div class="step-item"><div class="step-body"><h5>2. Problem Statement (Perumusan Masalah)</h5><p>Siswa merumuskan masalah dari fenomena yang disajikan. <em>Dalam modul ini: pertanyaan "Apa yang terjadi jika data berubah?" saat eksplorasi.</em></p></div></div>
+      <div class="step-item"><div class="step-body"><h5>3. Data Collection (Pengumpulan Data)</h5><p>Siswa mengumpulkan informasi relevan. <em>Dalam modul ini: siswa memasukkan data sendiri di fitur Eksplorasi Data.</em></p></div></div>
+      <div class="step-item"><div class="step-body"><h5>4. Data Processing (Pengolahan Data)</h5><p>Siswa mengolah dan menganalisis data. <em>Dalam modul ini: mengamati grafik, menghitung mean/median/modus, menganalisis outlier.</em></p></div></div>
+      <div class="step-item"><div class="step-body"><h5>5. Verification (Verifikasi)</h5><p>Siswa memeriksa kebenaran temuan. <em>Dalam modul ini: fitur cek jawaban pada tantangan dan game.</em></p></div></div>
+      <div class="step-item"><div class="step-body"><h5>6. Generalization (Menarik Kesimpulan)</h5><p>Siswa menyimpulkan konsep yang ditemukan. <em>Dalam modul ini: menulis kesimpulan proyek mini, refleksi.</em></p></div></div>
+    </div>
+  </div>
+
+  <!-- WEBSITE MAP -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon yellow"><i class="fa-solid fa-sitemap"></i></div><div><h3>PETA FITUR WEBSITE</h3><div class="sub">Pemetaan fitur kegiatan pembelajaran</div></div></div>
+    <table class="info-table">
+      <tr><th style="width:180px;">Halaman Website</th><th>Fitur</th><th>Digunakan Pada</th></tr>
+      <tr><td><strong>Beranda</strong></td><td>Tujuan pembelajaran, pengenalan statistika, video pengantar</td><td>Pertemuan 1 — Pendahuluan</td></tr>
+      <tr><td><strong>Materi Interaktif</strong></td><td>Animasi mean/median/modus, contoh soal, diagram</td><td>Pertemuan 1 & 2 — Kegiatan Inti</td></tr>
+      <tr><td><strong>Eksplorasi Data</strong></td><td>Input data mandiri, grafik otomatis, edit/hapus data</td><td>Pertemuan 1 — Kegiatan Inti</td></tr>
+      <tr><td><strong>Tantangan Kreatif</strong></td><td>3 soal open-ended (fluency, originality, elaboration)</td><td>Pertemuan 2 — Kegiatan Inti</td></tr>
+      <tr><td><strong>Game Statistika</strong></td><td>Tebak Grafik, Susun Data, Quiz Cepat</td><td>Pertemuan 1 & 2 — Penutup</td></tr>
+      <tr><td><strong>Proyek Mini</strong></td><td>Survei menu Krusty Krab: kumpulkan data → tabel → diagram → kesimpulan</td><td>Pertemuan 2 — Kegiatan Inti</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== PERTEMUAN 1 ==================== -->
+  <div class="m-section" style="border:2px solid var(--ocean);border-radius:18px;">
+    <div class="sec-header" style="border-bottom-color:var(--ocean);">
+      <div class="icon ocean"><i class="fa-solid fa-anchor"></i></div>
+      <div><h3 style="color:var(--ocean-dark);">PERTEMUAN 1 — MEAN & MEDIAN</h3><div class="sub">2 Jam Pelajaran (80 menit) | Pengenalan, Mean, Median, Eksplorasi Data</div></div>
+    </div>
+
+    <!-- A. Pendahuluan -->
+    <div class="phase-box pendahuluan" style="margin-bottom:18px;">
+      <h4><i class="fa-solid fa-door-open"></i> A. Pendahuluan (15 menit)</h4>
+
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka pelajaran dengan salam dan doa, memeriksa kehadiran</li>
+          <li>Mengaktifkan <strong>website "Statistika Bikini Bottom"</strong> via LCD proyektor, tampilkan halaman <strong>Beranda</strong></li>
+          <li>Membacakan tujuan pembelajaran dan mengaitkan dengan kehidupan nyata: <em>"Siapa di sini pernah melihat nilai rata-rata di rapor? Itu salah satu contoh statistika!"</em></li>
+          <li>Memutar <strong>video pengantar statistika</strong> yang tersedia di Beranda (±3 menit)</li>
+          <li>Memberikan <strong>apersepsi:</strong> "Kalau kalian punya data nilai 5 teman: 70, 80, 65, 90, 75 — bagaimana cara mengetahui 'nilai rata-rata' dan 'nilai tengah'-nya?"</li>
+          <li>Motivasi: "Hari ini kita akan jadi bajak laut yang mencari harta karun pengetahuan statistika di Bikini Bottom!"</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mengamati video pengantar dengan seksama</li>
+          <li>Merespons pertanyaan apersepsi (siswa mencoba menebak cara menghitung rata-rata)</li>
+          <li>Mencatat tujuan pembelajaran di buku catatan</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- B. Kegiatan Inti -->
+    <div class="phase-box inti" style="margin-bottom:18px;">
+      <h4><i class="fa-solid fa-flask-vial"></i> B. Kegiatan Inti (55 menit)</h4>
+
+      <!-- Tahap 1 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-1" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Pengertian Statistika — Discovery (10 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <p>Membuka tab <strong>Materi Interaktif → Pengertian</strong> di website. Menjelaskan secara singkat 4 tahap statistika (Pengumpulan → Pengolahan → Penyajian → Analisis). Menunjukkan contoh "Data vs Informasi" di website.</p>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <p>Membaca dan memahami pengertian statistika. Menuliskan di buku: 1 contoh data mentah dan 1 contoh informasi yang dihasilkan dari data tersebut.</p>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 10 menit</div>
+
+      <br>
+      <!-- Tahap 2 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-2" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Mean (Rata-rata) — Discovery melalui Animasi (15 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka tab <strong>Materi Interaktif → Mean</strong></li>
+          <li>Memperlihatkan <strong>animasi batang interaktif</strong> yang menunjukkan proses penjumlahan dan pembagian data 4, 7, 5, 8, 6</li>
+          <li>Menuliskan rumus mean di papan tulis sambil siswa mengamati animasi</li>
+          <li>Membuka <strong>contoh soal Mean</strong> (nilai ulangan 8 siswa) dan membahas bersama</li>
+          <li>Memberikan 2 soal latihan tambahan di papan tulis untuk dikerjakan individu</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mengamati animasi mean dan memahami proses hitung langkah demi langkah</li>
+          <li>Mencatat rumus: <strong>Mean = Jumlah data / Banyak data</strong></li>
+          <li>Mengerjakan 2 soal latihan secara individu, kemudian diskusi jawaban dengan teman sebangku</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 15 menit</div>
+
+      <br>
+      <!-- Tahap 3 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-3" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Median (Nilai Tengah) — Discovery melalui Animasi (12 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka tab <strong>Materi Interaktif → Median</strong></li>
+          <li>Memperlihatkan <strong>animasi pengurutan data</strong> (klik "Urutkan") dan <strong>animasi pencarian median</strong> (klik "Cari Median")</li>
+          <li>Menjelaskan perbedaan median data ganjil dan genap dengan contoh</li>
+          <li>Membahas contoh soal median di website</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mengamati bahwa median memerlukan data yang <strong>diurutkan terlebih dahulu</strong></li>
+          <li>Mencatat rumus posisi median dan perbedaan ganjil/genap</li>
+          <li>Mencoba sendiri mengklik tombol di website (bagi yang menggunakan perangkat sendiri)</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 12 menit</div>
+
+      <br>
+      <!-- Tahap 4 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-4" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Eksplorasi Data Mandiri — Inti Discovery Learning (18 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka halaman <strong>Eksplorasi Data</strong> di website</li>
+          <li>Memperagakan cara memasukkan data dan memprosesnya (gunakan data preset "Data Nilai")</li>
+          <li>Menunjukkan fitur <strong>edit dan hapus nilai</strong>, serta bagaimana grafik berubah otomatis</li>
+          <li>Membagi siswa secara berkelompok (3–4 orang per kelompok). Setiap kelompok menggunakan 1 perangkat (laptop/tablet) atau bergantian</li>
+          <li>Memberikan <strong>LKS 1</strong> (lihat bagian Lampiran) dengan tugas eksplorasi terstruktur</li>
+          <li>Memantau dan membimbing kelompok yang kesulitan</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Secara berkelompok, membuka <strong>Eksplorasi Data</strong></li>
+          <li>Memasukkan data sesuai LKS 1: data nilai 10 siswa (disediakan)</li>
+          <li><strong>Mengubah satu nilai</strong> (misal: nilai tertinggi diganti jadi sangat rendah) dan <strong>mengamati perubahan mean dan median</strong></li>
+          <li>Mencatat hasil pengamatan: "Nilai mana yang lebih berubah? Mean atau Median? Mengapa?"</li>
+          <li>Mencoba preset "Data Acak" dan mengulangi eksplorasi</li>
+          <li>Mendiskusikan temuan dalam kelompok</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 18 menit</div>
+    </div>
+
+    <!-- C. Penutup -->
+    <div class="phase-box penutup">
+      <h4><i class="fa-solid fa-flag-checkered"></i> C. Penutup (10 menit)</h4>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Meminta 1–2 kelompok mempresentasikan hasil eksplorasi singkat</li>
+          <li>Membuat <strong>kesimpulan bersama:</strong> "Mean sangat dipengaruhi oleh nilai ekstrem (outlier), sedangkan median lebih stabil"</li>
+          <li>Membuka <strong>Game Statistika → Tebak Grafik</strong> sebagai pengisi waktu / asesmen formatif singkat (2–3 ronde)</li>
+          <li>Memberikan refleksi: "Apa yang paling kamu pelajari hari ini?"</li>
+          <li>Memberikan tugas pertemuan selanjutnya: membaca tentang <strong>modus dan penyajian data</strong></li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mempresentasikan temuan eksplorasi</li>
+          <li>Ikut menyimpulkan konsep bersama guru</li>
+          <li>Bermain game "Tebak Grafik" sebagai latihan</li>
+          <li>Mencatat poin-poin penting dan tugas</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 10 menit</div>
+    </div>
+  </div>
+
+  <!-- ==================== PERTEMUAN 2 ==================== -->
+  <div class="m-section" style="border:2px solid var(--green);border-radius:18px;">
+    <div class="sec-header" style="border-bottom-color:var(--green);">
+      <div class="icon green"><i class="fa-solid fa-ship"></i></div>
+      <div><h3 style="color:var(--green);">PERTEMUAN 2 — MODUS, PENYAJIAN DATA & PROYEK</h3><div class="sub">2 Jam Pelajaran (80 menit) | Modus, Diagram, Tantangan Kreatif, Proyek Mini</div></div>
+    </div>
+
+    <!-- A. Pendahuluan -->
+    <div class="phase-box pendahuluan" style="margin-bottom:18px;">
+      <h4><i class="fa-solid fa-door-open"></i> A. Pendahuluan (10 menit)</h4>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka pelajaran, review singkat pertemuan 1: "Siapa yang ingat cara hitung mean dan median?" (Tanya jawab cepat)</li>
+          <li>Mengaitkan materi baru: "Hari ini kita belajar ukuran pemusatan ketiga (modus), belajar menyajikan data dalam diagram, lalu ada tantangan seru dan proyek mini!"</li>
+          <li>Merefresh ingatan siswa tentang tugas membaca modus</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Menjawab pertanyaan review (tanya jawab lisan)</li>
+          <li>Mengingat kembali rumus mean dan median</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 10 menit</div>
+    </div>
+
+    <!-- B. Kegiatan Inti -->
+    <div class="phase-box inti" style="margin-bottom:18px;">
+      <h4><i class="fa-solid fa-flask-vial"></i> B. Kegiatan Inti (55 menit)</h4>
+
+      <!-- Tahap 1 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-1" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Modus & Penyajian Data — Discovery (12 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka <strong>Materi Interaktif → Modus</strong>, menunjukkan demo interaktif (klik "Data Baru" untuk melihat berbagai kasus)</li>
+          <li>Menjelaskan konsep modus: unimodal, multimodal, dan kasus tanpa modus</li>
+          <li>Membuka <strong>Materi Interaktif → Penyajian Data</strong>, menunjukkan tabel + diagram batang + diagram lingkaran data "Hobi Siswa"</li>
+          <li>Menekankan kapan menggunakan diagram batang vs lingkaran</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mengamati demo modus dan memahami bahwa modus = nilai yang paling sering muncul</li>
+          <li>Mencatat perbedaan: mean (hitung), median (urutkan → tengah), modus (yang paling sering)</li>
+          <li>Mengamati 3 bentuk penyajian data dan mencatat kelebihan masing-masing</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 12 menit</div>
+
+      <br>
+      <!-- Tahap 2 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-2" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Tantangan Kreatif — Problem-Based Learning (18 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka halaman <strong>Tantangan Kreatif</strong> di website</li>
+          <li>Menjelaskan aturan: "Ini soal terbuka — bisa ada lebih dari satu jawaban benar. Coba sebanyak mungkin kemungkinan!"</li>
+          <li>Membimbing siswa mengerjakan <strong>Tantangan 1</strong> (ubah satu nilai agar mean = 82) secara berkelompok</li>
+          <li>Memfasilitasi diskusi: "Ada berapa cara yang bisa dilakukan? Coba hitung!"</li>
+          <li>Jika waktu cukup, lanjut ke <strong>Tantangan 2</strong> (buat data dengan median=15, modus=10)</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Membaca soal tantangan dan memahami apa yang ditanyakan</li>
+          <li>Berdiskusi dalam kelompok: mencoba berbagai nilai pengganti</li>
+          <li>Menggunakan website untuk <strong>menguji hipotesis</strong> — memasukkan nilai, melihat apakah mean tepat 82</li>
+          <li><strong>Melatih fluency:</strong> menemukan banyak solusi. <strong>Melatih originality:</strong> solusi yang tidak biasa</li>
+          <li>Mencatat semua jawaban yang ditemukan di LKS 2</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 18 menit</div>
+
+      <br>
+      <!-- Tahap 3 -->
+      <h5 style="color:var(--yellow-dark);margin-bottom:8px;font-size:0.95rem;"><i class="fa-solid fa-3" style="width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--wood);border-radius:50%;font-size:0.7rem;margin-right:6px;"></i>Proyek Mini Statistika — Project-Based Learning (25 menit)</h5>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Membuka halaman <strong>Proyek Mini</strong> di website</li>
+          <li>Menjelaskan konteks: "Kalian adalah tim riset di Krusty Krab. Tugas kalian: menyurvei menu favorit dan menyajikan hasilnya!"</li>
+          <li>Meminta setiap kelompok mengklik <strong>"Muat Contoh"</strong> sebagai data awal (atau mengumpulkan data sendiri jika memungkinkan)</li>
+          <li>Membimbing langkah demi langkah: <strong>Langkah 1</strong> (kumpulkan data) → <strong>Langkah 2</strong> (lihat tabel frekuensi) → <strong>Langkah 3</strong> (pilih dan buat diagram) → <strong>Langkah 4</strong> (tulis kesimpulan)</li>
+          <li>Memberikan <strong>LKS 3</strong> untuk panduan proyek</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mengikuti 4 langkah proyek di website secara berkelompok</li>
+          <li><strong>Langkah 1:</strong> Mengamati/memasukkan data menu Krusty Krab</li>
+          <li><strong>Langkah 2:</strong> Membaca tabel frekuensi yang dihasilkan website, menghitung persentase</li>
+          <li><strong>Langkah 3:</strong> Mencoba 3 jenis diagram (batang, lingkaran, donat), memilih yang paling tepat dan memberi alasan</li>
+          <li><strong>Langkah 4:</strong> Menulis kesimpulan berdasarkan data — menu terfavorit, persentase, rekomendasi</li>
+          <li>Melatih <strong>elaboration</strong> (mengembangkan ide secara mendetail) dan <strong>originality</strong> (kesimpulan orisinal)</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 25 menit</div>
+    </div>
+
+    <!-- C. Penutup -->
+    <div class="phase-box penutup">
+      <h4><i class="fa-solid fa-flag-checkered"></i> C. Penutup (15 menit)</h4>
+      <div class="activity">
+        <div class="act-label guru"><i class="fa-solid fa-chalkboard-user"></i> Guru</div>
+        <ul>
+          <li>Meminta 2 kelompok mempresentasikan hasil proyek mini (3 menit per kelompok)</li>
+          <li>Kelompok lain memberikan tanggapan</li>
+          <li>Membuat <strong>ringkasan keseluruhan modul:</strong></li>
+        </ul>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin:8px 0;">
+          <table style="width:100%;font-size:0.85rem;border-collapse:collapse;">
+            <tr style="background:var(--yellow-light);"><th style="padding:8px;text-align:left;font-family:Bangers;letter-spacing:1px;color:var(--wood);">Ukuran Pemusatan</th><th style="padding:8px;text-align:left;font-family:Bangers;letter-spacing:1px;color:var(--wood);">Cara Hitung</th><th style="padding:8px;text-align:left;font-family:Bangers;letter-spacing:1px;color:var(--wood);">Karakteristik</th></tr>
+            <tr><td style="padding:8px;border-bottom:1px solid var(--border);font-weight:700;">Mean</td><td style="padding:8px;border-bottom:1px solid var(--border);">Jumlah seluruh data ÷ banyak data</td><td style="padding:8px;border-bottom:1px solid var(--border);">Sangat dipengaruhi outlier</td></tr>
+            <tr><td style="padding:8px;border-bottom:1px solid var(--border);font-weight:700;">Median</td><td style="padding:8px;border-bottom:1px solid var(--border);">Nilai tengah data setelah diurutkan</td><td style="padding:8px;border-bottom:1px solid var(--border);">Robust terhadap outlier</td></tr>
+            <tr><td style="padding:8px;font-weight:700;">Modus</td><td style="padding:8px;">Nilai yang paling sering muncul</td><td style="padding:8px;">Bisa lebih dari satu, bisa tidak ada</td></tr>
+          </table>
+        </div>
+        <ul>
+          <li>Memberikan <strong>refleksi akhir:</strong> "Dari semua yang sudah dipelajari, konsep mana yang paling berguna dalam kehidupan sehari-hari? Mengapa?"</li>
+          <li>Membuka <strong>Game Statistika → Quiz Cepat</strong> sebagai asesmen formatif akhir (3–5 soal)</li>
+          <li>Memberikan tugas rumah: soal latihan dari buku paket (mean, median, modus, diagram)</li>
+        </ul>
+      </div>
+      <div class="activity">
+        <div class="act-label siswa"><i class="fa-solid fa-users"></i> Siswa</div>
+        <ul>
+          <li>Mempresentasikan hasil proyek mini</li>
+          <li>Mencatat ringkasan ukuran pemusatan data</li>
+          <li>Menjawab refleksi tertulis di buku catatan</li>
+          <li>Mengerjakan quiz cepat sebagai latihan akhir</li>
+        </ul>
+      </div>
+      <div class="step-time"><i class="fa-regular fa-clock"></i> 15 menit</div>
+    </div>
+  </div>
+
+  <!-- ==================== PENILAIAN ==================== -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon red"><i class="fa-solid fa-clipboard-check"></i></div><div><h3>PENILAIAN</h3><div class="sub">Asesmen Diagnostik, Formatif, dan Sumatif</div></div></div>
+
+    <h4 style="font-size:1rem;color:var(--red);margin-bottom:10px;"><i class="fa-solid fa-stethoscope" style="margin-right:6px;"></i>Asesmen Diagnostik (Awal Pertemuan 1)</h4>
+    <ul class="bullet-list" style="margin-bottom:18px;">
+      <li><span class="dot red"></span><span>Pertanyaan lisan: "Apa yang kalian ketahui tentang rata-rata?" — untuk mengukur pengetahuan awal siswa</span></li>
+      <li><span class="dot red"></span><span>Apersepsi numerik: siswa diminta menghitung rata-rata sederhana secara mental (3 data)</span></li>
+    </ul>
+
+    <h4 style="font-size:1rem;color:var(--ocean-dark);margin-bottom:10px;"><i class="fa-solid fa-arrows-spin" style="margin-right:6px;"></i>Asesmen Formatif (Selama Proses)</h4>
+    <table class="info-table" style="margin-bottom:18px;">
+      <tr><th style="width:200px;">Aspek</th><th>Instrumen</th><th>Waktu</th></tr>
+      <tr><td>Pemahaman konsep</td><td>Tanya jawab saat diskusi materi + observasi saat eksplorasi</td><td>Pertemuan 1</td></tr>
+      <tr><td>Keterampilan hitung</td><td>LKS 1 (eksplorasi data) — diperiksa guru</td><td>Pertemuan 1</td></tr>
+      <tr><td>Berpikir kreatif</td><td>LKS 2 (tantangan kreatif) — jumlah solusi & keorisan</td><td>Pertemuan 2</td></tr>
+      <tr><td>Keterampilan presentasi</td><td>Observasi presentasi proyek mini</td><td>Pertemuan 2</td></tr>
+      <tr><td>Partisipasi aktif</td><td>Observasi keaktifan diskusi kelompok & game</td><td>Kedua pertemuan</td></tr>
+    </table>
+
+    <h4 style="font-size:1rem;color:var(--green);margin-bottom:10px;"><i class="fa-solid fa-award" style="margin-right:6px;"></i>Asesmen Sumatif (Akhir Modul)</h4>
+    <ul class="bullet-list" style="margin-bottom:18px;">
+      <li><span class="dot green"></span><span><strong>Tes tertulis:</strong> 5 soal uraian (mean, median, modus, penyajian data, analisis outlier) — bobot 60%</span></li>
+      <li><span class="dot green"></span><span><strong>Proyek mini:</strong> Hasil proyek Statistika Bikini Bottom (tabel, diagram, kesimpulan) — bobot 40%</span></li>
+    </ul>
+
+    <h4 style="font-size:1rem;color:var(--wood);margin-bottom:12px;"><i class="fa-solid fa-star" style="margin-right:6px;"></i>Rubrik Penilaian Proyek Mini</h4>
+    <div style="overflow-x:auto;margin-bottom:14px;">
+      <table class="rubric-table">
+        <tr>
+          <th>Aspek</th>
+          <th style="width:160px;">Sangat Baik (4)</th>
+          <th style="width:160px;">Baik (3)</th>
+          <th style="width:160px;">Cukup (2)</th>
+          <th style="width:140px;">Perlu Bimbingan (1)</th>
+        </tr>
+        <tr>
+          <td>Kelengkapan Data</td>
+          <td>Data lengkap (≥6 item), semua terisi benar</td>
+          <td>Data cukup lengkap (4–5 item)</td>
+          <td>Data kurang lengkap (3 item)</td>
+          <td>Data kurang dari 3 item</td>
+        </tr>
+        <tr>
+          <td>Tabel Frekuensi</td>
+          <td>Tabel rapi, frekuensi & persentase semua benar</td>
+          <td>Tabel rapi, ada 1–2 kesalahan kecil</td>
+          <td>Tabel ada, beberapa kesalahan</td>
+          <td>Tabel tidak dibuat atau sangat keliru</td>
+        </tr>
+        <tr>
+          <td>Diagram</td>
+          <td>Diagram tepat, label jelas, proporsional</td>
+          <td>Diagram cukup tepat, ada sedikit kekurangan</td>
+          <td>Diagram ada tapi kurang tepat</td>
+          <td>Tidak membuat diagram</td>
+        </tr>
+        <tr>
+          <td>Kesimpulan</td>
+          <td>Kesimpulan lengkap, ditunjang data, ada analisis mendalam</td>
+          <td>Kesimpulan cukup, sesuai data</td>
+          <td>Kesimpulan singkat, kurang didukung data</td>
+          <td>Tidak menulis kesimpulan</td>
+        </tr>
+        <tr>
+          <td>Kreativitas & Orisinalitas</td>
+          <td>Saran/rekomendasi orisinal, insight menarik</td>
+          <td>Ada upaya kreativitas</td>
+          <td>Kesimpulan standar, tanpa tambahan</td>
+          <td>Tidak ada upaya kreativitas</td>
+        </tr>
+      </table>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);font-style:italic;"><strong>Skor maksimal:</strong> 20 poin (5 aspek × 4). Konversi ke nilai: (Skor/20) × 100. Bobot proyek dalam nilai akhir: 40%.</p>
+  </div>
+
+  <!-- ==================== LAMPIRAN LKS ==================== -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon yellow"><i class="fa-solid fa-file-pen"></i></div><div><h3>LAMPIRAN — LEMBAR KERJA SISWA (LKS)</h3><div class="sub">Cetak dan bagikan kepada siswa</div></div></div>
+
+    <!-- LKS 1 -->
+    <div class="lks-box">
+      <h5><i class="fa-solid fa-flask-vial" style="margin-right:6px;"></i>LKS 1 — Eksplorasi Data (Pertemuan 1)</h5>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:12px;"><strong>Nama:</strong> _________________ &nbsp; <strong>Kelas:</strong> ___ &nbsp; <strong>Kelompok:</strong> ___</p>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:6px;">1. Masukkan data berikut ke fitur Eksplorasi Data pada website:</p>
+      <p style="font-size:0.9rem;color:var(--ocean-dark);font-weight:700;margin-bottom:10px;padding:8px;background:var(--card);border-radius:8px;text-align:center;">75, 80, 85, 70, 90, 65, 88, 72, 95, 60</p>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">2. Catat hasil yang muncul:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div>Mean = <input class="lks-field" placeholder="..."></div>
+        <div>Median = <input class="lks-field" placeholder="..."></div>
+        <div>Modus = <input class="lks-field" placeholder="..."></div>
+      </div>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">3. Sekarang ubah nilai 95 menjadi 10. Catat hasil baru:</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div>Mean baru = <input class="lks-field" placeholder="..."></div>
+        <div>Median baru = <input class="lks-field" placeholder="..."></div>
+      </div>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">4. Analisis: Nilai mana yang lebih berubah? Mengapa?</p>
+      <textarea class="lks-field" placeholder="Tulis analisis mu di sini..." rows="3"></textarea>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">5. Kesimpulan: Kapan sebaiknya menggunakan mean dan kapan menggunakan median?</p>
+      <textarea class="lks-field" placeholder="Tulis kesimpulan mu..." rows="2"></textarea>
+    </div>
+
+    <!-- LKS 2 -->
+    <div class="lks-box" style="border-color:var(--ocean);background:var(--ocean-light);">
+      <h5 style="color:var(--ocean-dark);"><i class="fa-solid fa-lightbulb" style="margin-right:6px;"></i>LKS 2 — Tantangan Kreatif (Pertemuan 2)</h5>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:12px;"><strong>Nama:</strong> _________________ &nbsp; <strong>Kelas:</strong> ___ &nbsp; <strong>Kelompok:</strong> ___</p>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
+        <p style="font-size:0.9rem;font-weight:700;color:var(--ocean-dark);margin-bottom:6px;">Tantangan: Ubah Satu Nilai, Capai Target Mean</p>
+        <p style="font-size:0.9rem;">Data: <strong>70, 75, 80, 85, 90</strong>. Ubah <strong>satu nilai saja</strong> agar mean = <strong>82</strong>.</p>
+      </div>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">Jawaban (coba temukan sebanyak mungkin):</p>
+      <div style="margin-bottom:14px;">
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Cara 1: Nilai ke-___ diubah dari ___ menjadi ___</p>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Cara 2: Nilai ke-___ diubah dari ___ menjadi ___</p>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Cara 3: Nilai ke-___ diubah dari ___ menjadi ___</p>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Cara 4: Nilai ke-___ diubah dari ___ menjadi ___</p>
+      </div>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">Bagaimana cara kalian menemukan jawabannya? Jelaskan langkah-langkahnya:</p>
+      <textarea class="lks-field" placeholder="Jelaskan strategi kalian..." rows="3"></textarea>
+    </div>
+
+    <!-- LKS 3 -->
+    <div class="lks-box" style="border-color:var(--green);background:var(--green-light);">
+      <h5 style="color:var(--green);"><i class="fa-solid fa-ship" style="margin-right:6px;"></i>LKS 3 — Proyek Mini (Pertemuan 2)</h5>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:12px;"><strong>Nama:</strong> _________________ &nbsp; <strong>Kelas:</strong> ___ &nbsp; <strong>Kelompok:</strong> ___</p>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">1. Data yang digunakan (setelah memuat contoh / mengumpulkan sendiri):</p>
+      <textarea class="lks-field" placeholder="Tuliskan data menu dan jumlahnya..." rows="2"></textarea>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">2. Menu terfavorit dan persentasenya:</p>
+      <input class="lks-field" placeholder="Menu terfavorit: ... Persentase: ...%">
+      <input class="lks-field" placeholder="Menu terlaris ke-2: ... Persentase: ...%">
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">3. Jenis diagram yang dipilih dan alasan:</p>
+      <textarea class="lks-field" placeholder="Kami memilih diagram ... karena ..." rows="2"></textarea>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">4. Kesimpulan proyek (minimal 3 kalimat):</p>
+      <textarea class="lks-field" placeholder="Berdasarkan data yang telah diolah, dapat disimpulkan bahwa ..." rows="4"></textarea>
+
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:4px;">5. Rekomendasi atau saran orisinal untuk Krusty Krab:</p>
+      <textarea class="lks-field" placeholder="Kami merekomendasikan agar Krusty Krab ..." rows="2"></textarea>
+    </div>
+  </div>
+
+  <!-- ==================== RUBRIK GAME ==================== -->
+  <div class="m-section">
+    <div class="sec-header"><div class="icon ocean"><i class="fa-solid fa-gamepad"></i></div><div><h3>PANDUAN PENGGUNAAN GAME SEBAGAI ASESMENT</h3><div class="sub">Cara memanfaatkan fitur game untuk asesmen formatif</div></div></div>
+    <div style="background:var(--bg2);border-radius:12px;padding:18px;margin-bottom:14px;">
+      <table class="info-table" style="margin-bottom:0;">
+        <tr><th style="width:180px;">Game</th><th>Tujuan Asesmen</th><th>Indikator Yang Diukur</th></tr>
+        <tr><td><strong>Tebak Grafik</strong></td><td>Mengecek pemahaman visual siswa terhadap data dan representasinya</td><td>Kemampuan membaca dan menginterpretasi diagram batang</td></tr>
+        <tr><td><strong>Susun Data</strong></td><td>Mengecek pemahaman prosedur pencarian median</td><td>Keterampilan mengurutkan data dan menentukan nilai tengah</td></tr>
+        <tr><td><strong>Quiz Cepat</strong></td><td>Asesmen formatif komprehensif akhir modul</td><td>Semua indikator: mean, median, modus, konsep</td></tr>
+      </table>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text2);"><strong>Catatan guru:</strong> Skor game (koin emas) dapat dijadikan bahan pertimbangan asesmen sikap (keaktifan dan semangat belajar), <em>bukan</em> penilaian kognitif utama. Gunakan sebagai motivasi dan feedback informal.</p>
+  </div>
+
+  <!-- ==================== REFLEKSI GURU ==================== -->
+  <div class="m-section no-bar">
+    <div class="sec-header"><div class="icon wood"><i class="fa-solid fa-user-pen"></i></div><div><h3>REFLEKSI GURU</h3><div class="sub">Catatan evaluasi pelaksanaan modul</div></div></div>
+    <div class="lks-box" style="border-color:var(--wood);background:#efebe9;">
+      <p style="font-size:0.87rem;font-weight:700;margin-bottom:8px;color:var(--wood);">Setelah melaksanakan 2 pertemuan, isi refleksi berikut:</p>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:4px;">1. Apakah siswa mampu menemukan konsep mean/median/modus melalui eksplorasi mandiri?</p>
+      <textarea class="lks-field" placeholder="..." rows="2" style="border-color:var(--wood-light);"></textarea>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:4px;">2. Kendala teknis apa yang muncul saat menggunakan website? Bagaimana mengatasinya?</p>
+      <textarea class="lks-field" placeholder="..." rows="2" style="border-color:var(--wood-light);"></textarea>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:4px;">3. Apakah tantangan kreatif dan proyek mini berhasil melatih berpikir kreatif siswa?</p>
+      <textarea class="lks-field" placeholder="..." rows="2" style="border-color:var(--wood-light);"></textarea>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:4px;">4. Hal apa yang perlu diperbaiki untuk implementasi selanjutnya?</p>
+      <textarea class="lks-field" placeholder="..." rows="2" style="border-color:var(--wood-light);"></textarea>
+    </div>
+  </div>
+
+  <!-- ==================== REFERENSI ==================== -->
+  <div class="m-section no-bar">
+    <div class="sec-header"><div class="icon wood"><i class="fa-solid fa-book"></i></div><div><h3>REFERENSI</h3><div class="sub">Sumber belajar</div></div></div>
+    <ul style="font-size:0.88rem;color:var(--text2);padding-left:20px;line-height:2;">
+      <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Capaian Pembelajaran Matematika Fase D — Kurikulum Merdeka</em>. Jakarta: Kemendikbudristek.</li>
+      <li>Bruner, J. S. (1961). <em>The Act of Discovery</em>. Harvard Educational Review, 31(1), 21–32.</li>
+      <li>National Council of Teachers of Mathematics. (2014). <em>Principles to Actions: Ensuring Mathematical Success for All</em>. Reston, VA: NCTM.</li>
+      <li>Website interaktif "Statistika Bikini Bottom" — dikembangkan dengan HTML5, CSS3, JavaScript, dan Chart.js.</li>
+    </ul>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding:30px 0 10px;border-top:2px dashed var(--border);margin-top:10px;">
+    <p style="font-family:'Bangers';font-size:1.1rem;color:var(--sand);letter-spacing:2px;margin-bottom:4px;">STATISTIKA BIKINI BOTTOM</p>
+    <p style="font-size:0.78rem;color:var(--muted);">Modul Ajar Interaktif — Discovery Learning — Kurikulum Merdeka Fase D</p>
+    <p style="font-size:0.72rem;color:var(--muted);margin-top:6px;"><i class="fa-solid fa-anchor"></i> "Semoga bermanfaat bagi dunia pendidikan, like an anchor in the sea of knowledge."</p>
+  </div>
+
+</div>
+
+</body>
+</html>
