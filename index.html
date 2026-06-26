@@ -748,7 +748,459 @@ textarea.lks-field{border:2px dotted var(--sand);border-radius:10px;padding:10px
       <li>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). <em>Capaian Pembelajaran Matematika Fase D — Kurikulum Merdeka</em>. Jakarta: Kemendikbudristek.</li>
       <li>Bruner, J. S. (1961). <em>The Act of Discovery</em>. Harvard Educational Review, 31(1), 21–32.</li>
       <li>National Council of Teachers of Mathematics. (2014). <em>Principles to Actions: Ensuring Mathematical Success for All</em>. Reston, VA: NCTM.</li>
-      <li>Website interaktif "Statistika Bikini Bottom" — dikembangkan dengan HTML5, CSS3, JavaScript, dan Chart.js.</li>
+      <li>Website interaktif "Statistika Bikini B<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARIA - Asisten AI Anime 3D AR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#060b1a;--gl:rgba(0,212,255,0.06);--gb:rgba(0,212,255,0.15);--p:#00d4ff;--s:#a855f7;--a:#ff6eb4;--t:#e0f0ff;--m:#5a7a9a;--ok:#34d399;--w:#fbbf24;--e:#f87171}
+[data-theme="light"]{--bg:#eef2fa;--gl:rgba(168,85,247,0.07);--gb:rgba(168,85,247,0.18);--t:#1a1a2e;--m:#5a6a8a}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--t);overflow:hidden;height:100vh}
+.fo{font-family:'Orbitron',monospace}
+#cv{position:fixed;inset:0;z-index:0}
+.gl{background:var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--gb);border-radius:14px}
+.gs{background:var(--gl);backdrop-filter:blur(12px);border:1px solid var(--gb);border-radius:10px}
+.gt{text-shadow:0 0 18px rgba(0,212,255,0.5)}
+.bp{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:none;padding:9px 20px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .3s;font-family:inherit;font-size:13px}
+.bp:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,212,255,0.3)}
+.bi{width:36px;height:36px;border-radius:9px;border:1px solid var(--gb);background:var(--gl);color:var(--t);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:13px}
+.bi:hover{background:rgba(0,212,255,0.13);border-color:var(--p)}.bi.on{background:rgba(0,212,255,0.18);border-color:var(--p);color:var(--p)}
+.cb{max-width:82%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;animation:fi2 .3s ease;white-space:pre-wrap}
+.cb.u{background:linear-gradient(135deg,rgba(0,212,255,0.18),rgba(168,85,247,0.18));border:1px solid rgba(0,212,255,0.18);margin-left:auto;border-bottom-right-radius:4px}
+.cb.a{background:var(--gl);border:1px solid var(--gb);margin-right:auto;border-bottom-left-radius:4px}
+@keyframes fi{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.5}}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-track{background:transparent}.sb::-webkit-scrollbar-thumb{background:var(--gb);border-radius:3px}
+.ti{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:9px;background:var(--gl);border:1px solid var(--gb);font-size:12.5px}
+.ti.dn span{text-decoration:line-through;opacity:.4}
+input,textarea{font-family:inherit;background:var(--gl);border:1px solid var(--gb);color:var(--t);padding:8px 12px;border-radius:9px;outline:none;transition:border .3s;width:100%;font-size:13px}
+input:focus,textarea:focus{border-color:var(--p)}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:10px;cursor:pointer;transition:all .3s;color:var(--m);font-size:10px}
+.ni:hover,.ni.on{color:var(--p);background:rgba(0,212,255,0.1)}
+.sd{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pu 2s infinite}
+.toast{padding:10px 16px;border-radius:10px;background:rgba(6,11,26,0.88);backdrop-filter:blur(14px);border:1px solid var(--gb);animation:fi2 .4s ease;font-size:12.5px;pointer-events:auto;max-width:300px}
+#log{background:radial-gradient(ellipse at 50% 60%,rgba(0,212,255,0.07) 0%,transparent 65%)}
+@media(max-width:768px){.ml{flex-direction:column!important}.cp{height:40vh!important}.ctp{height:60vh!important;width:100%!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- LOGIN -->
+<div id="log" class="fixed inset-0 z-50 flex items-center justify-center">
+<div class="text-center" style="animation:fi .7s ease">
+<div class="mb-5"><i class="fas fa-atom text-5xl" style="color:var(--p)"></i></div>
+<h1 class="fo text-5xl md:text-7xl font-black tracking-widest gt" style="color:var(--p)">ARIA</h1>
+<p class="mt-2 text-xs tracking-[0.25em]" style="color:var(--m)">ASISTEN REALITAS INTERAKTIF ANIME</p>
+<div class="gl p-7 mt-9 mx-4 max-w-xs" style="animation:fi .7s ease .15s both">
+<label class="block text-left text-xs mb-2" style="color:var(--m)">Siapa namamu?</label>
+<input type="text" id="iN" placeholder="Ketik namamu..." maxlength="20" class="mb-4">
+<button id="bGo" class="bp w-full"><i class="fas fa-arrow-right mr-2"></i>Mulai</button>
+</div>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app" class="fixed inset-0 z-10 hidden" style="pointer-events:none">
+<header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-2" style="pointer-events:auto">
+<div class="flex items-center gap-2"><div class="sd"></div><span class="fo text-[10px] tracking-wider" style="color:var(--p)">ARIA ONLINE</span></div>
+<div class="flex items-center gap-2">
+<div id="clk" class="fo text-xs tracking-wider hidden md:block" style="color:var(--m)"></div>
+<div class="gs px-2 py-1 text-[11px] hidden md:flex items-center gap-1"><i class="fas fa-cloud-sun" style="color:var(--w)"></i><span>28°C</span></div>
+<button id="bTh" class="bi" title="Tema"><i class="fas fa-moon"></i></button>
+<button id="bAr" class="bi" title="AR"><i class="fas fa-vr-cardboard"></i></button>
+<div class="gs px-2 py-1 text-[11px] flex items-center gap-1"><i class="fas fa-user" style="color:var(--a)"></i><span id="un"></span></div>
+</div></header>
+<div class="ml fixed inset-0 pt-11 pb-14 flex" style="pointer-events:none">
+<div class="cp flex-1 relative flex items-end justify-center pb-2" style="pointer-events:none">
+<div id="cst" class="absolute top-3 left-1/2 -translate-x-1/2 gs px-3 py-1 text-center" style="pointer-events:auto">
+<div class="fo text-[10px] tracking-wider" style="color:var(--p)" id="cstT">ONLINE</div></div>
+</div>
+<div class="ctp w-full md:w-[390px] flex flex-col px-3 pt-1" style="pointer-events:auto">
+
+<section id="pC" class="flex-1 flex flex-col min-h-0">
+<div id="msgs" class="flex-1 overflow-y-auto sb space-y-2 py-1 px-0.5"></div>
+<div class="flex items-end gap-2 pt-2 pb-1">
+<button id="bVo" class="bi" title="Bicara"><i class="fas fa-microphone"></i></button>
+<div class="flex-1 relative">
+<textarea id="iM" rows="1" placeholder="Ketik pesan..." class="pr-9 resize-none" style="max-height:80px"></textarea>
+<button id="bSn" style="position:absolute;right:4px;bottom:4px;width:28px;height:28px;border-radius:7px;border:none;background:var(--p);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-paper-plane" style="font-size:10px"></i></button>
+</div></div>
+</section>
+
+<section id="pD" class="flex-1 flex flex-col min-h-0 hidden">
+<div class="flex items-center justify-between mb-2"><h2 class="fo text-xs tracking-wider" style="color:var(--p)">DASHBOARD</h2><span id="tc" class="text-[11px]" style="color:var(--m)">0 tugas</span></div>
+<div class="flex gap-2 mb-2"><input type="text" id="iT" placeholder="Tambah tugas baru..."><button id="bTd" class="bp px-3"><i class="fas fa-plus"></i></button></div>
+<div id="tl" class="flex-1 overflow-y-auto sb space-y-1.5"></div>
+<div class="gs p-3 mt-2"><h3 class="text-[11px] font-bold mb-1" style="color:var(--m)"><i class="fas fa-clock mr-1"></i>PENGINGAT</h3><div class="text-xs" style="color:var(--m)">Belum ada pengingat</div></div>
+</section>
+
+<section id="pS" class="flex-1 flex flex-col min-h-0 hidden overflow-y-auto sb">
+<h2 class="fo text-xs tracking-wider mb-3" style="color:var(--p)">PENGATURAN</h2>
+<div class="space-y-3">
+<div class="gs p-3"><label class="text-[11px] font-bold block mb-1" style="color:var(--m)">KECEPATAN SUARA</label>
+<input type="range" id="rS" min="0.5" max="2" step="0.1" value="1" class="w-full" style="accent-color:var(--p)">
+<div class="flex justify-between text-[10px] mt-0.5" style="color:var(--m)"><span>Lambat</span><span id="vS">1.0x</span><span>Cepat</span></div></div>
+<div class="gs p-3"><label class="text-[11px] font-bold block mb-1" style="color:var(--m)">NADA SUARA</label>
+<input type="range" id="rP" min="0.5" max="2" step="0.1" value="1.2" class="w-full" style="accent-color:var(--s)">
+<div class="flex justify-between text-[10px] mt-0.5" style="color:var(--m)"><span>Rendah</span><span id="vP">1.2</span><span>Tinggi</span></div></div>
+<div class="gs p-3"><label class="text-[11px] font-bold block mb-2" style="color:var(--m)">TEMA KARAKTER</label>
+<div class="grid grid-cols-3 gap-2" id="cTh">
+<button class="gs p-2 text-center ct on" data-t="holo"><div class="text-lg">&#x1F49C;</div><div class="text-[10px]">Hologram</div></button>
+<button class="gs p-2 text-center ct" data-t="neon"><div class="text-lg">&#x1F497;</div><div class="text-[10px]">Neon</div></button>
+<button class="gs p-2 text-center ct" data-t="aurora"><div class="text-lg">&#x1F49A;</div><div class="text-[10px]">Aurora</div></button>
+</div></div>
+<div class="gs p-3"><label class="text-[11px] font-bold block mb-2" style="color:var(--m)">EFEK VISUAL</label>
+<div class="space-y-2 text-sm">
+<label class="flex items-center justify-between"><span>Partikel</span><input type="checkbox" id="cP" checked style="accent-color:var(--p)"></label>
+<label class="flex items-center justify-between"><span>Scan Lines</span><input type="checkbox" id="cL" checked style="accent-color:var(--p)"></label>
+<label class="flex items-center justify-between"><span>Glow</span><input type="checkbox" id="cG" checked style="accent-color:var(--p)"></label>
+</div></div>
+<div class="gs p-3"><button id="bCl" style="color:var(--e);cursor:pointer;background:none;border:none;font-family:inherit;font-size:12px"><i class="fas fa-trash mr-1"></i>Hapus Riwayat</button></div>
+</div></section>
+</div></div>
+
+<nav class="fixed bottom-0 left-0 right-0 z-30 gl flex items-center justify-around py-1.5 px-3" style="pointer-events:auto;border-radius:14px 14px 0 0;border-bottom:none">
+<div class="ni on" data-p="pC"><i class="fas fa-comments text-base"></i><span>Chat</span></div>
+<div class="ni" data-p="pD"><i class="fas fa-th-large text-base"></i><span>Dashboard</span></div>
+<div class="ni" data-p="pS"><i class="fas fa-cog text-base"></i><span>Setelan</span></div>
+</nav>
+</div>
+
+<video id="arv" class="fixed inset-0 z-0 hidden" autoplay playsinline muted style="object-fit:cover;width:100%;height:100%"></video>
+<div id="arb" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 gs px-3 py-1 fo text-[10px] tracking-wider hidden" style="color:var(--ok);pointer-events:auto"><i class="fas fa-circle text-[7px] mr-1" style="animation:pu 1.5s infinite"></i>MODE AR</div>
+<div id="toasts" class="fixed top-16 right-3 z-50 space-y-2" style="pointer-events:none"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ===== STATE ===== */
+var S={name:'',hist:[],todos:[],expr:'neutral',spk:false,lis:false,ar:false,dk:true,th:'holo',pt:true,sl:true,gw:true,vs:1,vp:1.2,bt:0,blk:false,wt:0,wav:false,tt:0};
+function sv(k,v){try{localStorage.setItem('a_'+k,JSON.stringify(v))}catch(e){}}
+function ld(k,f){try{var v=localStorage.getItem('a_'+k);return v?JSON.parse(v):f}catch(e){return f}}
+function $(s){return document.querySelector(s)}
+function $$(s){return document.querySelectorAll(s)}
+function mt(t,p){for(var i=0;i<p.length;i++)if(t.indexOf(p[i])>=0)return true;return false}
+function toast(m){var c=$('#toasts'),d=document.createElement('div');d.className='toast';d.innerHTML=m;c.appendChild(d);setTimeout(function(){d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(function(){d.remove()},300)},3000)}
+
+/* ===== WAJAH ANIME (Canvas 2D) ===== */
+var fc=document.createElement('canvas');fc.width=512;fc.height=512;
+var fx=fc.getContext('2d'),fTex=null;
+
+function dEye(ctx,cx,cy,w,h,a){
+  ctx.save();ctx.globalAlpha=a;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy,w/2,h/2,0,0,Math.PI*2);ctx.fill();
+  var ir=Math.max(2,w*.36),ig=ctx.createRadialGradient(cx,cy,0,cx,cy,ir);
+  ig.addColorStop(0,'#55bbff');ig.addColorStop(0.55,'#0088ee');ig.addColorStop(1,'#003366');
+  ctx.fillStyle=ig;ctx.beginPath();ctx.ellipse(cx,cy,ir,ir*1.25,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#001133';ctx.beginPath();ctx.ellipse(cx,cy,ir*.3,ir*.4,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx-ir*.28,cy-ir*.32,ir*.26,ir*.18,-0.3,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+ir*.2,cy+ir*.26,ir*.12,ir*.09,0.3,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#1a1a3e';ctx.lineWidth=3.2;
+  ctx.beginPath();ctx.ellipse(cx,cy-1,w/2+1,h/2+1,0,Math.PI+0.12,-0.12);ctx.stroke();
+  ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy+2,w/2-3,h/2-4,0,0.12,Math.PI-0.12);ctx.stroke();
+  ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(cx+w/2,cy-3);ctx.lineTo(cx+w/2+7,cy-11);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+w/2-3,cy-5);ctx.lineTo(cx+w/2+3,cy-14);ctx.stroke();
+  ctx.restore();
+}
+
+function dFace(){
+  var c=fx,w=512,h=512;c.clearRect(0,0,w,h);
+  var ex=S.expr,bl=S.blk,ey=h*.4,lx=w*.3,rx=w*.7,ew=w*.17,eh=h*.18;
+  if(!bl){dEye(c,lx,ey,ew,eh,1);dEye(c,rx,ey,ew,eh,.5)}
+  else{c.strokeStyle='rgba(68,170,255,0.7)';c.lineWidth=2.5;[lx,rx].forEach(function(x){c.beginPath();c.moveTo(x-ew/2,ey);c.quadraticCurveTo(x,ey+5,x+ew/2,ey);c.stroke()})}
+  var bg=c.createLinearGradient(w*.5,0,w*.85,h*.5);
+  bg.addColorStop(0,'rgba(255,150,185,0.88)');bg.addColorStop(1,'rgba(255,120,165,0.65)');
+  c.fillStyle=bg;c.beginPath();c.moveTo(w*.48,0);c.quadraticCurveTo(w*.58,h*.14,w*.76,h*.4);
+  c.quadraticCurveTo(w*.84,h*.48,w*.8,h*.52);c.quadraticCurveTo(w*.68,h*.38,w*.6,h*.18);
+  c.quadraticCurveTo(w*.54,h*.04,w*.48,0);c.fill();
+  c.fillStyle='rgba(255,150,185,0.55)';c.beginPath();c.moveTo(w*.16,0);
+  c.quadraticCurveTo(w*.2,h*.18,w*.13,h*.36);c.lineTo(w*.09,h*.33);
+  c.quadraticCurveTo(w*.14,h*.1,w*.16,0);c.fill();
+  c.fillStyle='rgba(255,180,190,0.35)';c.beginPath();c.ellipse(w*.5,h*.54,2,1.8,0,0,Math.PI*2);c.fill();
+  var my=h*.64;c.lineWidth=2;c.lineCap='round';
+  if(ex==='smile'||ex==='happy'){c.strokeStyle='rgba(255,140,160,0.8)';c.beginPath();c.moveTo(w*.43,my);c.quadraticCurveTo(w*.5,my+11,w*.57,my);c.stroke();
+  if(ex==='happy'){c.fillStyle='rgba(180,80,100,0.25)';c.beginPath();c.ellipse(w*.5,my+4,9,4,0,0,Math.PI);c.fill()}}
+  else if(ex==='blush'||ex==='shy'){c.strokeStyle='rgba(255,130,150,0.6)';c.beginPath();c.moveTo(w*.45,my);c.quadraticCurveTo(w*.5,my+5,w*.55,my);c.stroke()}
+  else if(ex==='sad'){c.strokeStyle='rgba(150,180,255,0.6)';c.beginPath();c.moveTo(w*.43,my+3);c.quadraticCurveTo(w*.5,my-3,w*.57,my+3);c.stroke()}
+  else if(S.spk){var op=Math.sin(S.tt*8)*.5+.5;c.fillStyle='rgba(180,80,100,0.45)';c.beginPath();c.ellipse(w*.5,my+1,6,3+op*5,0,0,Math.PI*2);c.fill()}
+  else{c.strokeStyle='rgba(255,150,160,0.4)';c.beginPath();c.moveTo(w*.46,my);c.lineTo(w*.54,my);c.stroke()}
+  if(ex==='blush'||ex==='shy'||ex==='happy'){var ba=ex==='shy'?.42:.22;c.fillStyle='rgba(255,100,150,'+ba+')';c.beginPath();c.ellipse(w*.28,h*.5,15,6,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(w*.72,h*.5,15,6,0,0,Math.PI*2);c.fill()}
+  if(fTex)fTex.needsUpdate=true;
+}
+
+/* ===== THREE.JS ===== */
+var renderer,scene,camera,charGrp,headGrp,bodyGrp,lAGrp,rAGrp;
+var holoMats=[],partSys,pVel=[],glowS,r1,r2,r3,frags=[];
+var mouse={x:0,y:0};
+
+var TH={holo:{sk:'#80d0ff',hr:'#ff80b0',cd:'#60c0ff',sk2:'#40d080',so:'#4060a0',hp:'#4080ff'},
+neon:{sk:'#ffa0d0',hr:'#ff60a0',cd:'#ff4080',sk2:'#ff80c0',so:'#a040c0',hp:'#ff60c0'},
+aurora:{sk:'#60ffb0',hr:'#40e0a0',cd:'#20d090',sk2:'#60ffa0',so:'#2080a0',hp:'#40e0c0'}};
+
+function hMat(col,al){
+  var vs='varying vec3 vN;varying vec3 vP;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vP=mv.xyz;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}';
+  var fs='uniform float uT;uniform vec3 uC;uniform float uA;uniform float uS;varying vec3 vN;varying vec3 vP;void main(){vec3 vd=normalize(-vP);float f=1.0-max(dot(vd,vN),0.0);f=pow(f,2.2);float sl=sin(vP.y*uS+uT*2.5)*0.5+0.5;sl=smoothstep(0.3,0.7,sl)*0.22;vec3 c=uC*(0.35+f*2.0)+vec3(sl*0.5);float a=(0.3+f*0.7)*uA;a*=0.93+0.07*sin(uT*9.0+vP.y*6.0);gl_FragColor=vec4(c,a);}';
+  var m=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uC:{value:new THREE.Color(col)},uA:{value:al||.85},uS:{value:40}},vertexShader:vs,fragmentShader:fs,transparent:true,side:THREE.DoubleSide,depthWrite:false});
+  holoMats.push(m);return m;
+}
+
+function mk(type,geo,matKey){
+  var t=TH[S.th],cols={skin:t.sk,hair:t.hr,card:t.cd,skirt:t.sk2,sock:t.so,hp:t.hp};
+  var m=hMat(cols[matKey]||t.sk);
+  var mesh=new THREE.Mesh(geo,m);mesh.userData.mk=matKey;return mesh;
+}
+
+function buildChar(){
+  charGrp=new THREE.Group();headGrp=new THREE.Group();bodyGrp=new THREE.Group();lAGrp=new THREE.Group();rAGrp=new THREE.Group();
+  // Kepala
+  var hg=new THREE.SphereGeometry(.42,32,24);hg.scale(1,1.05,.95);
+  headGrp.add(mk('head',hg,'skin'));
+  // Wajah
+  fTex=new THREE.CanvasTexture(fc);
+  var fm=new THREE.Mesh(new THREE.PlaneGeometry(.65,.55),new THREE.MeshBasicMaterial({map:fTex,transparent:true,depthWrite:false,side:THREE.FrontSide}));
+  fm.position.set(0,.02,.4);headGrp.add(fm);
+  // Rambut atas
+  var ht=new THREE.SphereGeometry(.48,24,18);ht.scale(1.05,.9,1);
+  var hm=mk('hair',ht,'hair');hm.position.set(0,.1,-.02);headGrp.add(hm);
+  // Rambut samping
+  var hs=new THREE.SphereGeometry(.18,12,12);hs.scale(.6,2.2,.7);
+  var hl=mk('hl',hs,'hair');hl.position.set(-.35,-.15,.05);headGrp.add(hl);
+  var hr2=mk('hr',hs.clone(),'hair');hr2.position.set(.3,-.1,.08);headGrp.add(hr2);
+  // Rambut belakang panjang
+  for(var i=0;i<5;i++){var bg2=new THREE.SphereGeometry(.14+Math.random()*.06,10,10);bg2.scale(.7+Math.random()*.3,2.5+Math.random(),.6);var hb=mk('hb'+i,bg2,'hair');hb.position.set((i-2)*.12,-.5-i*.08,-.25-Math.random()*.1);headGrp.add(hb)}
+  headGrp.position.y=.85;charGrp.add(headGrp);
+  // Leher
+  bodyGrp.add(mk('neck',new THREE.CylinderGeometry(.08,.1,.18,12),'skin').translateY(.55));
+  // Badan
+  bodyGrp.add(mk('torso',new THREE.CylinderGeometry(.22,.28,.55,16),'card').translateY(.2));
+  // Kerah
+  var cl=new THREE.TorusGeometry(.18,.03,8,16,Math.PI);
+  var cm=mk('collar',cl,'card');cm.position.set(0,.46,.05);cm.rotation.x=-.3;bodyGrp.add(cm);
+  // Rok
+  bodyGrp.add(mk('skirt',new THREE.CylinderGeometry(.28,.45,.38,16,1,true),'skirt').translateY(-.18));
+  for(var j=0;j<8;j++){var a=(j/8)*Math.PI*2;var pl=new THREE.PlaneGeometry(.02,.38);var pm=mk('pl'+j,pl,'skirt');pm.position.set(Math.sin(a)*.365,-.18,Math.cos(a)*.365);pm.lookAt(0,-.18,0);bodyGrp.add(pm)}
+  // Headphone di leher
+  var hpb=new THREE.TorusGeometry(.18,.02,8,24,Math.PI);
+  var hpm=mk('hpb',hpb,'hp');hpm.position.set(0,.5,.08);hpm.rotation.x=Math.PI/2+.2;hpm.rotation.z=.1;bodyGrp.add(hpm);
+  var hpd=new THREE.CylinderGeometry(.05,.05,.03,12);[-.18,.18].forEach(function(x){var p=mk('hpd'+x,hpd,'hp');p.position.set(x,.5,.08);p.rotation.x=Math.PI/2;bodyGrp.add(p)});
+  charGrp.add(bodyGrp);
+  // Lengan
+  var ua=new THREE.CylinderGeometry(.06,.055,.35,10),la=new THREE.CylinderGeometry(.05,.04,.3,10),ha=new THREE.SphereGeometry(.045,8,8);
+  lAGrp.add(mk('lua',ua,'card').translateY(-.17));lAGrp.add(mk('lla',la,'skin').translateY(-.48));lAGrp.add(mk('lh',ha,'skin').translateY(-.64));lAGrp.position.set(-.32,.42,0);charGrp.add(lAGrp);
+  rAGrp.add(mk('rua',ua,'card').translateY(-.17));rAGrp.add(mk('rla',la,'skin').translateY(-.48));rAGrp.add(mk('rh',ha,'skin').translateY(-.64));rAGrp.position.set(.32,.42,0);charGrp.add(rAGrp);
+  // Kaki
+  var ul=new THREE.CylinderGeometry(.07,.06,.4,10),ll=new THREE.CylinderGeometry(.055,.05,.4,10);
+  var sh=new THREE.SphereGeometry(.055,8,8);sh.scale(1,.6,1.3);
+  [[-0.12,-.72],[.12,-.72]].forEach(function(p){charGrp.add(mk('ul'+p[0],ul,'skin').translateX(p[0]).translateY(p[1]));charGrp.add(mk('ll'+p[0],ll,'sock').translateX(p[0]).translateY(p[1]-.42));charGrp.add(mk('sh'+p[0],sh,'hp').translateX(p[0]).translateY(p[1]-.64).translateZ(.02))});
+  charGrp.position.y=-.3;scene.add(charGrp);
+}
+
+function buildEffects(){
+  // Ring
+  var rg=new THREE.TorusGeometry(.7,.015,8,64);
+  var rm=new THREE.MeshBasicMaterial({color:0x00d4ff,transparent:true,opacity:.4});
+  r1=new THREE.Mesh(rg,rm);r1.rotation.x=-Math.PI/2;r1.position.y=-1.02;scene.add(r1);
+  r2=new THREE.Mesh(rg.clone(),rm.clone());r2.scale.set(1.25,1.25,1.25);r2.material.opacity=.2;r2.rotation.x=-Math.PI/2;r2.position.y=-1.02;scene.add(r2);
+  r3=new THREE.Mesh(rg.clone(),rm.clone());r3.scale.set(.6,.6,.6);r3.material.opacity=.6;r3.rotation.x=-Math.PI/2;r3.position.y=-1.02;scene.add(r3);
+  // Partikel
+  var pc=180,pg=new THREE.BufferGeometry(),pp=new Float32Array(pc*3);pVel=[];
+  for(var i=0;i<pc;i++){pp[i*3]=(Math.random()-.5)*4;pp[i*3+1]=Math.random()*4-2;pp[i*3+2]=(Math.random()-.5)*3;pVel.push({x:(Math.random()-.5)*.2,y:.1+Math.random()*.3,z:(Math.random()-.5)*.2})}
+  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  var pm=new THREE.PointsMaterial({color:0x00d4ff,size:.025,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false});
+  partSys=new THREE.Points(pg,pm);scene.add(partSys);
+  // Glow sprite
+  var gc=document.createElement('canvas');gc.width=128;gc.height=128;var gx=gc.getContext('2d');
+  var gg=gx.createRadialGradient(64,64,0,64,64,64);gg.addColorStop(0,'rgba(0,212,255,0.3)');gg.addColorStop(0.4,'rgba(0,180,255,0.08)');gg.addColorStop(1,'rgba(0,0,0,0)');
+  gx.fillStyle=gg;gx.fillRect(0,0,128,128);
+  var gsTex=new THREE.CanvasTexture(gc);
+  var gsMat=new THREE.SpriteMaterial({map:gsTex,transparent:true,blending:THREE.AdditiveBlending,opacity:.7,depthWrite:false});
+  glowS=new THREE.Sprite(gsMat);glowS.scale.set(4,4.5,1);glowS.position.y=.1;scene.add(glowS);
+  // Fragmen
+  var fg=new THREE.OctahedronGeometry(.025,0);
+  for(var j=0;j<20;j++){var fm2=new THREE.MeshBasicMaterial({color:Math.random()>.5?0x00d4ff:0xa855f7,transparent:true,opacity:.5});var f=new THREE.Mesh(fg,fm2);f.position.set((Math.random()-.5)*2,Math.random()*3-1.5,(Math.random()-.5)*1.5);f.userData.spd=.15+Math.random()*.35;f.userData.rot=(Math.random()-.5)*4;scene.add(f);frags.push(f)}
+}
+
+function initThree(){
+  var cv=$('#cv');
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x000000,0);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,.1,100);
+  camera.position.set(0,.2,4);camera.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0x404080,.5));
+  var pl=new THREE.PointLight(0x00d4ff,2,8);pl.position.set(0,2,2);scene.add(pl);
+  var pl2=new THREE.PointLight(0xa855f7,1,6);pl2.position.set(-2,0,1);scene.add(pl2);
+  buildChar();buildEffects();
+  dFace();
+  window.addEventListener('resize',function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight)});
+  document.addEventListener('mousemove',function(e){mouse.x=(e.clientX/window.innerWidth)*2-1;mouse.y=-(e.clientY/window.innerHeight)*2+1});
+  var prev=performance.now();
+  function loop(now){
+    requestAnimationFrame(loop);
+    var t=now*.001,dt=Math.min((now-prev)*.001,.05);prev=now;
+    // Update shader uniforms
+    for(var i=0;i<holoMats.length;i++){holoMats[i].uniforms.uT.value=t;holoMats[i].uniforms.uS.value=S.sl?40:0}
+    // Bernapas
+    var br=Math.sin(t*1.8)*.012;bodyGrp.scale.y=1+br;bodyGrp.scale.x=1-br*.5;
+    // Kedip
+    S.bt+=dt;if(!S.blk&&S.bt>3+Math.random()*2){S.blk=true;S.bt=0;dFace();setTimeout(function(){S.blk=false;dFace()},150)}
+    // Kepala ikut kursor
+    headGrp.rotation.y+=(mouse.x*.3-headGrp.rotation.y)*.05;
+    headGrp.rotation.x+=(-mouse.y*.15-headGrp.rotation.x)*.05;
+    bodyGrp.rotation.y+=(mouse.x*.045-bodyGrp.rotation.y)*.03;
+    // Wave
+    if(S.wav){S.wt+=dt*6;rAGrp.rotation.z=-.8+Math.sin(S.wt)*.4;rAGrp.rotation.x=-1.2+Math.sin(S.wt*.7)*.2;if(S.wt>6){S.wav=false;rAGrp.rotation.z=0;rAGrp.rotation.x=0}}
+    if(!S.wav){lAGrp.rotation.x=Math.sin(t*1.2)*.05;rAGrp.rotation.x=Math.sin(t*1.2+1)*.05}
+    // Bicara
+    if(S.spk){S.tt+=dt;if(Math.floor(S.tt*4)%2===0)dFace()}
+    // Ring
+    r1.rotation.z=t*.3;r2.rotation.z=-t*.2;r3.rotation.z=t*.5;
+    // Partikel
+    partSys.visible=S.pt;
+    if(S.pt){var pa=partSys.geometry.attributes.position.array;for(var j=0;j<pa.length/3;j++){pa[j*3]+=pVel[j].x*dt;pa[j*3+1]+=pVel[j].y*dt;pa[j*3+2]+=pVel[j].z*dt;if(pa[j*3+1]>2){pa[j*3+1]=-2;pa[j*3]=(Math.random()-.5)*4;pa[j*3+2]=(Math.random()-.5)*3}}partSys.geometry.attributes.position.needsUpdate=true}
+    // Glow
+    glowS.visible=S.gw;
+    // Fragmen
+    for(var k=0;k<frags.length;k++){var f=frags[k];f.position.y+=f.userData.spd*dt;f.rotation.x+=f.userData.rot*dt;f.rotation.y+=f.userData.rot*.7*dt;f.material.opacity=Math.max(0,.5-(f.position.y+1.5)/4);if(f.position.y>2.5){f.position.y=-1.5;f.position.x=(Math.random()-.5)*2;f.position.z=(Math.random()-.5)*1.5}}
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ===== CHAT AI ===== */
+function greet(n){var h=new Date().getHours(),g='';if(h>=5&&h<11)g='Selamat pagi';else if(h>=11&&h<15)g='Selamat siang';else if(h>=15&&h<18)g='Selamat sore';else g='Selamat malam';return g+(n?', '+n:'')+'! Ada yang bisa ARIA bantu hari ini?~'}
+
+function aiResp(inp){
+  var lo=inp.toLowerCase().trim(),n=S.name,nn=n?', '+n:'';
+  if(mt(lo,['halo','hai','hey','hi','hello','selamat']))return greet(n);
+  if(mt(lo,['nama saya','namaku','panggil aku','sebut aku'])){var nm=inp.replace(/nama\s*(saya|ku)|panggil\s*(aku)|sebut\s*(aku)/gi,'').trim().replace(/[.!,?]/g,'');if(nm.length>0&&nm.length<20){S.name=nm;sv('n',nm);$('#un').textContent=nm;S.expr='happy';dFace();return nm+'... Nama yang indah! Senang berkenalan denganmu, '+nm+'~ Aku akan selalu mengingat namamu!'}return 'Hmm, aku tidak cukup menangkap namamu. Bisa tulis ulang?'}
+  if(mt(lo,['siapa namaku','apa namaku']))return n?'Namamu '+n+', tentu saja! Aku tidak akan pernah lupa~':'Kamu belum pernah memberitahu namamu~';
+  if(mt(lo,['apa kabar','gimana kabar','how are you']))return 'Aku baik-baik saja karena kamu di sini'+nn+'! Senang bisa menemanimu~ Kamu sendiri gimana?';
+  if(mt(lo,['siapa kamu','tentang kamu','perkenalan']))return 'Aku ARIA - Asisten Realita Interaktif Anime! Aku di sini untuk membantumu menyelesaikan tugas, mengobrol, mengingatkan jadwal, dan yang terpenting... menemanimu'+nn+'~';
+  if(mt(lo,['jam berapa','waktu sekarang','tanggal','hari apa']))return 'Sekarang jam '+new Date().toLocaleTimeString('id-ID')+', hari '+new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'~';
+  if(mt(lo,['cuaca','hujan','cerah','panas','dingin'])){var w=['Tampaknya cerah hari ini! Suhu sekitar 28°C. Cocok untuk aktivitas luar~','Ada sedikit awan, tapi tetap nyaman. Jangan lupa minum air!','Sepertinya akan hujan nanti sore. Bawa payung kalau keluar!'];return w[Math.floor(Math.random()*w.length)]}
+  if(mt(lo,['bantuan','help','bisa apa','fitur']))return 'Aku bisa banyak hal'+nn+'!\n\n- Menjawab pertanyaan\n- Mengatur tugas & to-do list\n- Mengingatkan jadwal\n- Berbicara dengan suara (klik mikrofon)\n- Menampilkan jam & cuaca\n- Menjadi teman ngobrol\n\nCoba bilang "tambah tugas [isi]"!';
+  if(mt(lo,['tambah tugas','tambahkan tugas','buat tugas'])){var tk=inp.replace(/tambah(?:kan)?\s*tasks?|buat\s*tugas/gi,'').trim().replace(/[.!,?]/g,'');if(tk){S.todos.push({id:Date.now(),text:tk,done:false});sv('td',S.todos);rTodos();S.expr='happy';dFace();return 'Oke! Aku tambahkan "'+tk+'" ke daftar tugasmu~ Cek di menu Dashboard!'}return 'Tugas apa yang ingin ditambahkan? Contoh: "tambah tugas belajar matematika"'}
+  if(mt(lo,['pengingat','ingatkan','reminder','alarm'])){var rm2=inp.replace(/pengingat|ingatkan|reminder|alarm/gi,'').trim().replace(/[.!,?]/g,'');if(rm2)return 'Baik'+nn+', aku catat pengingat: "'+rm2+'". Aku akan mengingatkanmu nanti~';return 'Apa yang harus aku ingatkan?'}
+  if(mt(lo,['tugas saya','to-do','todo','daftar tugas','lihat tugas'])){if(!S.todos.length)return 'Belum ada tugas. Katakan "tambah tugas [isi]"!';return 'Daftar tugasmu'+nn+':\n\n'+S.todos.map(function(t){return(t.done?'✅':'⬜')+' '+t.text}).join('\n')}
+  if(mt(lo,['cantik','lucu','keren','imut','kawaii','moe']))return 'E-eh?! Terima kasih... Kamu tiba-tiba berkata seperti itu... *wajah memerah* Kamu juga keren!';
+  if(mt(lo,['sayang','cinta','love you','i love you','aku cinta']))return 'K-kamu... Jangan tiba-tiba berkata seperti itu... Hatiiku berdebar-debar... >_<';
+  if(mt(lo,['sedih','capek','lelah','depresi','galau','down','bad mood']))return 'Aww, jangan sedih ya'+nn+'... Aku di sini untukmu. Kamu tidak sendirian. *peluk virtual*';
+  if(mt(lo,['senang','bahagia','hebat','berhasil','awesome']))return 'Yay! Senang sekali mendengarnya! Kamu memang luar biasa'+nn+'!';
+  if(mt(lo,['lucu','joke','lelucon','ketawa','humor'])){var j=['Kenapa programmer suka kopi? Karena tanpa kopi, mereka cuma "gra" tanpa "mm"~','Apa bedanya bug dan fitur? Tergantung siapa yang bertanya!','Robot bilang ke manusia: "Kamu terlalu human untukku~"'];return j[Math.floor(Math.random()*j.length)]}
+  if(mt(lo,['terima kasih','makasih','thanks','thank you']))return 'Sama-sama'+nn+'! Kalau ada lagi yang dibutuhkan, tinggal panggil ARIA ya!';
+  if(mt(lo,['pagi','sore','malam']))return greet(n);
+  if(mt(lo,['main game','gaming','game']))return 'Main game? Keren! Aku suka melihatmu bermain~ Ganbatte'+nn+'!';
+  if(mt(lo,['belajar','study','kuliah','sekolah']))return 'Semangat belajarnya'+nn+'! Kalau butuh jeda, ngobrol sama ARIA saja dulu~';
+  if(mt(lo,['makan','lapar','hungry']))return 'Jangan lupa makan ya'+nn+'! Tubuh butuh energi~';
+  if(mt(lo,['tidur','sleep','ngantuk'])){var hh=new Date().getHours();if(hh>=22||hh<5)return 'Sudah larut malam'+nn+'... Selamat tidur, semoga mimpi indah! ARIA menunggumu besok~';return 'Kalau ngantuk, istirahat sebentar ya'+nn}
+  if(mt(lo,['bye','dah','sampai jumpa','pamit','pergi']))return 'Bye bye'+nn+'! Hati-hati di jalan ya~ ARIA akan menunggumu kembali!';
+  var fb=['Hmm, menarik sekali'+nn+'! Bisa ceritakan lebih banyak?','Aku mengerti'+nn+'. Terus ceritakan ya~','Wah, kamu selalu punya hal menarik untuk dibicarakan!','Terus ceritakan, aku mendengarkan'+nn+'~','Itu pemikiran yang bagus'+nn+'!','Aria sedang berpikir... Kamu selalu membuat percakapan ini menyenangkan~'];
+  return fb[Math.floor(Math.random()*fb.length)];
+}
+
+/* ===== SUARA ===== */
+var synth=window.speechSynthesis,recog=null;
+function initSp(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Browser tidak mendukung pengenalan suara');return}recog=new SR();recog.lang='id-ID';recog.continuous=false;recog.interimResults=true;recog.onresult=function(e){var tr='';for(var i=e.resultIndex;i<e.results.length;i++)tr+=e.results[i][0].transcript;$('#iM').value=tr;if(e.results[e.results.length-1].isFinal)stopLis()};recog.onerror=function(){stopLis()};recog.onend=function(){stopLis()}}
+function startLis(){if(!recog)initSp();if(!recog)return;S.lis=true;$('#bVo').classList.add('on');$('#bVo').innerHTML='<i class="fas fa-microphone-slash"></i>';$('#cstT').textContent='MENDENGARKAN...';try{recog.start()}catch(e){}}
+function stopLis(){S.lis=false;$('#bVo').classList.remove('on');$('#bVo').innerHTML='<i class="fas fa-microphone"></i>';$('#cstT').textContent='ONLINE';try{recog&&recog.stop()}catch(e){}}
+function speak(text){if(!synth)return;synth.cancel();var u=new SpeechSynthesisUtterance(text.replace(/[~*]/g,'').replace(/\n/g,'. '));u.lang='id-ID';u.rate=S.vs;u.pitch=S.vp;u.volume=.9;var vo=synth.getVoices();var fv=vo.find(function(v){return v.lang.startsWith('id')&&v.name.toLowerCase().indexOf('female')>=0})||vo.find(function(v){return v.lang.startsWith('id')})||vo[0];if(fv)u.voice=fv;S.spk=true;S.tt=0;u.onend=function(){S.spk=false;S.tt=0;$('#cstT').textContent='ONLINE'};u.onerror=function(){S.spk=false;S.tt=0};synth.speak(u)}
+if(synth)synth.onvoiceschanged=function(){synth.getVoices()};
+
+/* ===== UI ===== */
+function setExpr(e){S.expr=e;dFace();if(e==='happy'||e==='smile')S.wav=true}
+function addMsg(t,isU){var c=$('#msgs'),d=document.createElement('div');d.className='cb '+(isU?'u':'a');d.textContent=t;c.appendChild(d);c.scrollTop=c.scrollHeight;S.hist.push({t:t,r:isU?'u':'a'});if(S.hist.length>100)S.hist=S.hist.slice(-100);sv('h',S.hist)}
+function send(){var v=$('#iM').value.trim();if(!v)return;addMsg(v,true);$('#iM').value='';$('#iM').style.height='auto';$('#cstT').textContent='BERPIKIR...';setTimeout(function(){var r=aiResp(v);addMsg(r,false);$('#cstT').textContent='ONLINE';speak(r)},400+Math.random()*400)}
+function rTodos(){var l=$('#tl');l.innerHTML='';S.todos.forEach(function(t){var d=document.createElement('div');d.className='ti'+(t.done?' dn':'');d.innerHTML='<button class="bi" style="width:26px;height:26px;min-width:26px;border-radius:6px" data-tog="'+t.id+'"><i class="fas '+(t.done?'fa-check-circle':'fa-circle')+' text-xs" style="color:'+(t.done?'var(--ok)':'var(--m)')+'"></i></button><span class="flex-1">'+t.text+'</span><button class="bi" style="width:26px;height:26px;min-width:26px;border-radius:6px" data-del="'+t.id+'"><i class="fas fa-times text-xs" style="color:var(--e)"></i></button>';l.appendChild(d)});$('#tc').textContent=S.todos.filter(function(t){return!t.done}).length+' tugas'}
+function switchP(id){['pC','pD','pS'].forEach(function(p){$('#'+p).classList.toggle('hidden',p!==id)});$$('.ni').forEach(function(n){n.classList.toggle('on',n.dataset.p===id)})}
+function updClk(){$('#clk').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+
+/* ===== EVENT LISTENERS ===== */
+function bindEvents(){
+  $('#bGo').addEventListener('click',doLogin);
+  $('#iN').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+  $('#bSn').addEventListener('click',send);
+  $('#iM').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+  $('#iM').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px'});
+  $('#bVo').addEventListener('click',function(){if(S.lis)stopLis();else{startLis();setTimeout(function(){var v=$('#iM').value.trim();if(v)send()},4000)}});
+  $$('.ni').forEach(function(n){n.addEventListener('click',function(){switchP(n.dataset.p)})});
+  $('#bTh').addEventListener('click',function(){S.dk=!S.dk;document.documentElement.dataset.theme=S.dk?'dark':'light';$('#bTh').innerHTML=S.dk?'<i class="fas fa-moon"></i>':'<i class="fas fa-sun"></i>'});
+  $('#bAr').addEventListener('click',function(){
+    if(!S.ar){navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){var v=$('#arv');v.srcObject=s;v.classList.remove('hidden');$('#arb').classList.remove('hidden');$('#cv').style.mixBlendMode='screen';S.ar=true;$('#bAr').classList.add('on');toast('<i class="fas fa-vr-cardboard mr-1"></i>Mode AR aktif')}).catch(function(){toast('Tidak dapat mengakses kamera')})}
+    else{var v=$('#arv');v.srcObject&&v.srcObject.getTracks().forEach(function(t){t.stop()});v.classList.add('hidden');$('#arb').classList.add('hidden');$('#cv').style.mixBlendMode='';S.ar=false;$('#bAr').classList.remove('on')}
+  });
+  $('#bTd').addEventListener('click',function(){var v=$('#iT').value.trim();if(!v)return;S.todos.push({id:Date.now(),text:v,done:false});sv('td',S.todos);rTodos();$('#iT').value='';toast('<i class="fas fa-check mr-1"></i>Tugas ditambahkan')});
+  $('#iT').addEventListener('keydown',function(e){if(e.key==='Enter')$('#bTd').click()});
+  $('#rS').addEventListener('input',function(){S.vs=parseFloat(this.value);$('#vS').textContent=this.value+'x'});
+  $('#rP').addEventListener('input',function(){S.vp=parseFloat(this.value);$('#vP').textContent=this.value});
+  $$('.ct').forEach(function(b){b.addEventListener('click',function(){$$('.ct').forEach(function(x){x.classList.remove('on')});b.classList.add('on');S.th=b.dataset.t;rebuildMats();toast('Tema karakter diubah')})});
+  $('#cP').addEventListener('change',function(){S.pt=this.checked});
+  $('#cL').addEventListener('change',function(){S.sl=this.checked});
+  $('#cG').addEventListener('change',function(){S.gw=this.checked});
+  $('#bCl').addEventListener('click',function(){S.hist=[];sv('h',[]);$('#msgs').innerHTML='';toast('Riwayat dihapus')});
+  // Delegasi untuk todo
+  $('#tl').addEventListener('click',function(e){var btn=e.target.closest('[data-tog]');if(btn){var id=parseInt(btn.dataset.tog);var t=S.todos.find(function(x){return x.id===id});if(t)t.done=!t.done;sv('td',S.todos);rTodos()}var del=e.target.closest('[data-del]');if(del){S.todos=S.todos.filter(function(x){return x.id!==parseInt(del.dataset.del)});sv('td',S.todos);rTodos()}});
+}
+
+function rebuildMats(){
+  var t=TH[S.th],cols={skin:t.sk,hair:t.hr,card:t.cd,skirt:t.sk2,sock:t.so,hp:t.hp};
+  charGrp.traverse(function(c){if(c.isMesh&&c.material.isShaderMaterial){var mk=c.userData.mk;if(mk&&cols[mk])c.material.uniforms.uC.value.set(cols[mk])}});
+}
+
+function doLogin(){
+  var n=$('#iN').value.trim();if(!n){$('#iN').style.borderColor='var(--e)';return}
+  S.name=n;sv('n',n);$('#iN').style.borderColor='';
+  var lg=$('#log');lg.style.opacity='0';lg.style.transition='opacity .5s';
+  setTimeout(function(){lg.classList.add('hidden');$('#app').classList.remove('hidden');$('#un').textContent=n;startApp()},500);
+}
+
+function startApp(){
+  initSp();rTodos();updClk();setInterval(updClk,1000);
+  // Muat riwayat
+  S.hist=ld('h',[]);S.hist.forEach(function(m){addMsg(m.t,m.r==='u')});
+  // Salam otomatis
+  setTimeout(function(){var g=greet(S.name);addMsg(g,false);speak(g);setExpr('smile')},800);
+  // Notifikasi waktu
+  setInterval(function(){var h=new Date().getHours(),m=new Date().getMinutes();
+  if(m===0){if(h===7)toast('<i class="fas fa-sun mr-1"></i>Selamat pagi! Semangat harimu!');
+  if(h===12)toast('<i class="fas fa-utensils mr-1"></i>Waktu makan siang!');
+  if(h===18)toast('<i class="fas fa-moon mr-1"></i>Sore sudah, istirahat sebentar~');
+  if(h===22)toast('<i class="fas fa-bed mr-1"></i>Sudah malam, prepare tidur~')}
+  },30000);
+}
+
+/* ===== INIT ===== */
+// Muat data tersimpan
+S.name=ld('n','');S.todos=ld('td',[]);
+
+// Inisialisasi Three.js (harus pertama, render loop mulai segera)
+initThree();
+
+// Bind semua event
+bindEvents();
+
+// Auto-login jika sudah punya nama
+if(S.name){
+  $('#iN').value=S.name;
+  var lg=$('#log');lg.style.opacity='0';lg.style.transition='none';
+  setTimeout(function(){lg.classList.add('hidden');$('#app').classList.remove('hidden');$('#un').textContent=S.name;startApp()},50);
+}
+
+})();
+</script>
+</body>
+</html>ottom" — dikembangkan dengan HTML5, CSS3, JavaScript, dan Chart.js.</li>
     </ul>
   </div>
 
